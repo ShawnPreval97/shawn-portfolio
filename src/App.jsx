@@ -184,6 +184,11 @@ export default function ShawnPortfolioHomepage() {
           </figure>
         </section>
 
+        <nav className="pathways" aria-label="Working with Shawn">
+          <a href="/experience/"><span><span className="kicker">For hiring teams</span><span className="path-title">Explore my experience</span></span><Icon /></a>
+          <a href="/collaborate/"><span><span className="kicker">For collaborators</span><span className="path-title">Start a project together</span></span><Icon /></a>
+        </nav>
+
         <section id="projects" aria-labelledby="work-heading">
           <h2 id="work-heading" className="section-heading">Selected work</h2>
           <Project kind="ai-workflows" topic="AI adoption · Published research" name="Which tasks would you hand over to AI?">
@@ -198,6 +203,7 @@ export default function ShawnPortfolioHomepage() {
             <p>Gabriel Alers and I looked at how people used generative AI across generations. One finding caught my eye. In the 2023 survey, more Gen Z respondents reported using it for school (42%) than for work (35%).</p>
             <p>That distinction matters when you’re deciding how to introduce a product. A student preparing for an exam and a manager drafting a report might use the same tool for very different reasons.</p>
             <a className="text-link" href={aiArticles.consumer}>Read Consumer Perspective of Artificial Intelligence <Icon /></a>
+            <a className="text-link" href="/ai-adoption-research/">Three follow-up questions for an AI survey <Icon /></a>
           </Project>
           <Project kind="readers" topic="Audience analytics" name="What brings a reader back?">
             <p>We wanted to understand how someone goes from reading an article to making a donation. I traced first visits, newsletter signups, return visits and gifts across two websites.</p>
@@ -206,6 +212,7 @@ export default function ShawnPortfolioHomepage() {
               <summary>How I handled missing data</summary>
               <p>Some gifts couldn’t be matched to a reader. I kept those gifts separate from the paths I could trace. Otherwise, we’d be guessing which visit or campaign deserved credit.</p>
             </details>
+            <a className="text-link" href="/marketing-attribution/">See how two gifts can turn into six <Icon /></a>
           </Project>
           <Project kind="media-planning" topic="Paid media · Campaign planning" name="Where should the next ad dollar go?">
             <p>I managed and analyzed media budgets of up to <strong>$3M</strong>. I worked with creative teams to match ads to different audiences and used campaign results to recommend where clients should spend next.</p>
@@ -214,6 +221,7 @@ export default function ShawnPortfolioHomepage() {
               <summary>How I read a search report</summary>
               <p>I separate searches for the company’s name from searches for the service. A drop in average cost per lead can come from more people searching for the brand, even if reaching a new audience got more expensive.</p>
             </details>
+            <a className="text-link" href="/paid-media-planning/">Work through a $1,000 budget decision <Icon /></a>
           </Project>
           <Project kind="crm" topic="Fundraising · CRM automation" name="Following up with potential donors">
             <p>The fundraising team wanted a way to follow up with people who had shown interest. We worked through who should hear from us and when.</p>
@@ -238,6 +246,7 @@ export default function ShawnPortfolioHomepage() {
               <summary>An example of a counting problem</summary>
               <p>Imagine one person visits three times and makes two gifts. If we pair every visit with every gift, the report shows six rows. I’d count visits and gifts separately before matching them by reader, so two gifts stay two gifts.</p>
             </details>
+            <a className="text-link" href="/creative-testing/">See a test brief for copywriters and designers <Icon /></a>
           </Project>
           <Project kind="emerson" topic="Emerson College · Product research" name="Making the campus app useful between classes">
             <p>Could you find a study room or check whether a washing machine was free? In focus groups, we learned that students were missing features the app already had.</p>
@@ -284,11 +293,11 @@ export default function ShawnPortfolioHomepage() {
       <footer id="contact">
         <div className="folio-width">
           <h2>Get in touch</h2>
-          <p>Have a campaign you’re trying to measure or a research question you’re working through? Tell me what you’re trying to decide.</p>
+          <p>Hiring for your team or looking for someone to work with on a campaign or research project? Tell me what you’re working on.</p>
           <a className="address" href={"mailto:" + contact}>{contact}<Icon /></a>
           <div className="endline">
             <span>© {new Date().getFullYear()} Shawn Preval</span>
-            <a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a><a href="#top">Back to top</a>
+            <a href="/experience/">Experience</a><a href="/collaborate/">Collaborate</a><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a><a href="#top">Back to top</a>
           </div>
         </div>
       </footer>
