@@ -11,7 +11,7 @@ import WorkArt from "./WorkArt.jsx";
 import headshot from "./shawn-preval.webp";
 import "./portfolio.css";
 
-const SITE_TITLE = document.title;
+const SITE_TITLE = typeof document === "undefined" ? "" : document.title;
 const linkedin = "https://www.linkedin.com/in/shawnpreval/";
 const github = "https://github.com/ShawnPreval97";
 const contact = "ShawnPreval2020@outlook.com";
@@ -162,7 +162,7 @@ export default function ShawnPortfolioHomepage() {
           <a href="#projects">Work</a>
           <a href="#about">About</a>
           <a href="#writing">Writing</a>
-          <a href="#blog" className="blog-nav">Blog</a>
+          {blogPosts.length > 0 && <a href="#blog" className="blog-nav">Blog</a>}
           <a href="#contact" className="contact-link"><Icon name="mail"/>Contact</a>
         </nav>
       </header>
@@ -253,7 +253,8 @@ export default function ShawnPortfolioHomepage() {
             <p>When someone asks me which campaign is working, I want to hear what happened after the form came in. Did the team reach the person? Did they book a call? That conversation usually tells me what to look for in the ad account and the CRM.</p>
             <p>I studied integrated marketing communication at Emerson College. My early work took me from planning ad campaigns to researching local markets for real estate and vacation rental clients.</p>
             <p>I later presented market research to clients and fielded their questions about the findings. In one month, I supported a team that delivered approximately $700,000 in client consulting engagements.</p>
-            <p>These days, I spend a lot of time tracing what happens after someone clicks an ad or reads an article. I use Meta Ads, Google Analytics, Piano and Snowflake to piece together those journeys and help teams choose their next test.</p>
+            <p>I manage relationships with our marketing technology vendors. Part of my job is getting the people who use a report and the people who build it to agree on what counts. Then I work with the vendor to see what the software can actually track.</p>
+            <p>I use Meta Ads, Google Analytics and Piano to follow what happens after a click. When a reader makes a donation, I use SQL in Snowflake to see which visits I can connect to that gift. I show the fundraising team where the trail ends, too.</p>
             <div className="links small-links">
               <a href={linkedin} className="text-link">LinkedIn <Icon /></a>
               <a href={github} className="text-link">GitHub <Icon /></a>
@@ -278,8 +279,7 @@ export default function ShawnPortfolioHomepage() {
             ))}
           </ul>
         </section>
-        {blogPosts.length ? <BlogSection posts={blogPosts} onOpenPost={openBlogPost} /> :
-          <section id="blog" className="blog-note"><h2>Blog</h2><p>First post coming soon.</p></section>}
+        {blogPosts.length > 0 && <BlogSection posts={blogPosts} onOpenPost={openBlogPost} />}
       </main>
       <footer id="contact">
         <div className="folio-width">

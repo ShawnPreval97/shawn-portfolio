@@ -1,13 +1,17 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { inject } from "@vercel/analytics";
 import "./index.css";
 import ShawnPortfolioHomepage from "./App.jsx";
 
 inject();
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const portfolio = (
   <React.StrictMode>
     <ShawnPortfolioHomepage />
   </React.StrictMode>
 );
+
+if (root.hasChildNodes()) hydrateRoot(root, portfolio);
+else createRoot(root).render(portfolio);
