@@ -17,6 +17,12 @@ const github = "https://github.com/ShawnPreval97";
 const contact = "ShawnPreval2020@outlook.com";
 const emerson = "https://web.archive.org/web/20190824135615/https://today.emerson.edu/2018/09/19/new-emerson-app-puts-campus-in-students-hands/";
 
+const aiArticles = {
+  original: "https://keypointintelligence.com/keypoint-blogs/aive-seen-the-future-streamline-your-workflow-like-the-jetsons",
+  consumer: "https://keypointintelligence.com/keypoint-blogs/consumer-perspective-of-artificial-intelligence",
+  industry: "https://whattheythink.com/articles/121193-streamlining-your-workflow-ai-lessons-jetsons/",
+};
+
 function Icon({ name }) {
   return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
     {name === "mail" ? <><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></>
@@ -109,14 +115,14 @@ export default function ShawnPortfolioHomepage() {
         "AI’ve Seen the Future: Streamline Your Workflow Like The Jetsons",
       date: "July 29, 2024",
       credit: "Author: Shawn Preval",
-      href: "https://keypointintelligence.com/keypoint-blogs/aive-seen-the-future-streamline-your-workflow-like-the-jetsons",
+      href: aiArticles.original,
     },
     {
       type: "Co-authored Article",
       title: "Consumer Perspective of Artificial Intelligence",
       date: "February 25, 2024",
       credit: "Authors: Gabriel Alers and Shawn Preval",
-      href: "https://keypointintelligence.com/keypoint-blogs/consumer-perspective-of-artificial-intelligence",
+      href: aiArticles.consumer,
     },
     {
       type: "Article",
@@ -132,7 +138,7 @@ export default function ShawnPortfolioHomepage() {
         "Streamlining Your Workflow with AI: Lessons from The Jetsons",
       date: "September 19, 2024",
       credit: "Author: Shawn Preval",
-      href: "https://whattheythink.com/articles/121193-streamlining-your-workflow-ai-lessons-jetsons/",
+      href: aiArticles.industry,
     },
     {
       type: "Podcast Guest",
@@ -180,6 +186,19 @@ export default function ShawnPortfolioHomepage() {
 
         <section id="projects" aria-labelledby="work-heading">
           <h2 id="work-heading" className="section-heading">Selected work</h2>
+          <Project kind="ai-workflows" topic="AI adoption · Published research" name="Which tasks would you hand over to AI?">
+            <p>You call about a billing mistake. None of the options on the phone menu fit. What if you could just explain what happened?</p>
+            <p>I used <em>The Jetsons</em> and a survey of 454 people to explore why companies were adopting AI and how it could change everyday work, from sorting support requests to pulling information from documents.</p>
+            <div className="flex flex-wrap gap-x-6">
+              <a className="text-link" href={aiArticles.industry} aria-label="Read Streamlining Your Workflow with AI in WhatTheyThink">Read on WhatTheyThink <Icon /></a>
+              <a className="text-link" href={aiArticles.original} aria-label="Read the original article on AI and The Jetsons">Read the original <Icon /></a>
+            </div>
+          </Project>
+          <Project kind="consumer-ai" topic="Generative AI · Consumer research" name="What were people using AI for?">
+            <p>Gabriel Alers and I looked at how people used generative AI across generations. One finding caught my eye. In the 2023 survey, more Gen Z respondents reported using it for school (42%) than for work (35%).</p>
+            <p>That distinction matters when you’re deciding how to introduce a product. A student preparing for an exam and a manager drafting a report might use the same tool for very different reasons.</p>
+            <a className="text-link" href={aiArticles.consumer}>Read Consumer Perspective of Artificial Intelligence <Icon /></a>
+          </Project>
           <Project kind="readers" topic="Audience analytics" name="What brings a reader back?">
             <p>We wanted to understand how someone goes from reading an article to making a donation. I traced first visits, newsletter signups, return visits and gifts across two websites.</p>
             <p>I presented the paths to senior leadership, along with a test we could run to see whether a newsletter invitation brings more readers back.</p>

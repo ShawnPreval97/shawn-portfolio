@@ -7,7 +7,49 @@ function Ribbon({start, end, depth, ink, bend = 0}) {
   });
 }
 
+// Survey figures are from the articles linked alongside each chart.
+function ResearchChart({ workflow }) {
+  const ink = "#183947", accent = "#b43c20";
+  const motivations = [
+    ["Operational efficiency", 59],
+    ["Customer experience", 54],
+    ["Task automation", 47],
+  ];
+  const adoption = [
+    ["Gen Z", 72], ["Millennials", 62], ["Gen X", 44], ["59–68", 26], ["69–77", 20],
+  ];
+  const title = workflow ? "Why companies adopt AI" : "Who had tried generative AI?";
+  const caption = workflow ? "2024 AI readiness survey · 454 respondents" : "2023 consumer survey · By generation or age";
+  const labels = (workflow ? motivations : adoption).map(([k,v]) => k + " " + v + "%").join(", ");
+  return <svg className="work-art" viewBox="0 0 520 320" role="img"
+    aria-label={title + ". " + caption + ". " + labels} fill={ink} fontFamily="DM, sans-serif">
+    <rect width="520" height="320" fill={workflow ? "#f5e6d6" : "#dce9eb"}/>
+    <text x="28" y="49" fontFamily="Newsreader, Georgia, serif" fontWeight="550" fontSize="31">{title}</text>
+    <text x="28" y="77" fontSize="17">{caption}</text>
+    {workflow ? motivations.map(([label,value],i) =>
+      <g key={label} transform={`translate(28 ${116 + i*68})`}>
+        <text fontSize="19" fontWeight="550" y="9">{label}</text>
+        <text fontSize="23" fontWeight="700" y="9" x="464" textAnchor="end">{value}%</text>
+        <rect y="21" width="464" height="16" fill="#e0d2c1"/>
+        <rect y="21" width={464*value/100} height="16" fill={i===0 ? accent : ink}/>
+      </g>
+    ) : <>
+      <path d="M25 261H495" stroke={ink} strokeWidth="1.4"/>
+      {adoption.map(([label,value],i) =>
+        <g key={label} transform={`translate(${72 + 94*i} 261)`}>
+          <rect x="-26" y={-value*1.82} width="52" height={value*1.82} fill={i===0 ? accent : ink}/>
+          <text textAnchor="middle" fontSize="21" fontWeight="700" y={-value*1.82-10}>{value}%</text>
+          <text textAnchor="middle" fontSize="17" fontWeight="550" y="28">{label}</text>
+        </g>
+      )}
+    </>}
+  </svg>;
+}
+
 export default function WorkArt({kind}) {
+  if (kind === "ai-workflows" || kind === "consumer-ai") {
+    return <ResearchChart workflow={kind === "ai-workflows"} />;
+  }
   const red="#bd4325", navy="#183947", cream="#fdf9ef";
   return <svg className={'work-art '+kind} aria-hidden="true" viewBox="0 0 520 320">
     {kind === "readers" && <>
