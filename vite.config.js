@@ -1,9 +1,9 @@
 import { build, defineConfig } from 'vite'
 import { dirname, resolve } from 'node:path'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createElement } from 'react'
-import { renderToString } from 'react-dom/server'
+import { renderToString, renderToStaticMarkup } from 'react-dom/server'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import mdx from '@mdx-js/rollup'
@@ -17,6 +17,7 @@ const components = () => [
 // Render the same React tree for browsers and crawlers, including the
 // production asset URLs. The temporary server bundle is never published.
 function prerenderHome() {
+  const pages = new Map()
   return {
     name: 'prerender-home',
     apply: 'build',
@@ -30,12 +31,19 @@ function prerenderHome() {
           publicDir: false,
           logLevel: 'warn',
           build: {
-            ssr: resolve(rootDir, 'src/App.jsx'),
+            ssr: resolve(rootDir, 'PortfolioPages.jsx'),
             outDir,
             rollupOptions: { output: { entryFileNames: 'home.mjs' } },
           },
         })
-        const { default: Home } = await import(pathToFileURL(resolve(outDir, 'home.mjs')).href)
+        const { default: PortfolioPage, Home } = await import(pathToFileURL(resolve(outDir, 'home.mjs')).href)
+        const css = Array.from(html.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"/g), m => m[1])
+        if (!css.length) throw new Error('Missing portfolio styles')
+        pages.clear()
+        for (const slug of PortfolioPage.slugs) {
+          const page = renderToStaticMarkup(createElement(PortfolioPage, { slug, css }))
+          pages.set(slug, '<!doctype html>' + page)
+        }
         const markup = renderToString(createElement(Home))
         const root = '<div id="root"></div>'
         if (!html.includes(root)) throw new Error('Homepage mount point is missing')
@@ -43,6 +51,21 @@ function prerenderHome() {
       } finally {
         await rm(outDir, { recursive: true, force: true })
       }
+    },
+    generateBundle: {
+      order: 'post',
+      async handler() {
+        if (!pages.size) throw new Error('No portfolio pages rendered')
+        for (const [slug, source] of pages) {
+          this.emitFile({ type: 'asset', fileName: slug + '/index.html', source })
+        }
+        const base = await readFile(resolve(rootDir, 'public/sitemap.xml'), 'utf8')
+        const urls = Array.from(pages.keys(), slug =>
+          '  <url><loc>https://shawnpreval.org/' + slug + '/</loc></url>'
+        )
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml',
+          source: base.replace('</urlset>', [...urls, '</urlset>'].join('\n')) })
+      },
     },
   }
 }
