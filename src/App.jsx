@@ -70,6 +70,19 @@ export default function ShawnPortfolioHomepage() {
     document.title = post ? `${post.title} | Shawn Preval` : SITE_TITLE;
   }, [activeBlogSlug]);
 
+  // A direct section link can arrive before React mounts the target.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || activeBlogSlug || hash.startsWith("#blog/")) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled && window.location.hash === hash) target.scrollIntoView();
+    });
+    return () => { cancelled = true; };
+  }, [activeBlogSlug]);
+
   const openBlogPost = (slug) => {
     window.location.hash = `blog/${slug}`;
   };
@@ -182,7 +195,7 @@ export default function ShawnPortfolioHomepage() {
           </Project>
           <Project kind="crm" topic="Fundraising · CRM" name="Following up with potential donors">
             <p>The fundraising team wanted a way to follow up with people who had shown interest. We worked through who should hear from us and when.</p>
-            <p>I helped plan the automated email sequence, then built and ran it in our CRM. It generated approximately <strong>$7,000 in new fundraising revenue.</strong></p>
+            <p>I helped design the email sequence, then built and ran it in our CRM. It generated approximately <strong>$7,000 in new fundraising revenue.</strong></p>
             <details>
               <summary>What I built</summary>
               <p>I turned the team’s criteria into audience rules in the CRM. Those rules determined who entered the sequence and when the next message went out.</p>
@@ -201,7 +214,7 @@ export default function ShawnPortfolioHomepage() {
             <p className="lead">The question I like to ask a client is, “What would you do differently if you knew the answer?”</p>
             <p>When someone asks me which campaign is working, I want to hear what happened after the form came in. Did the team reach the person? Did they book a call? That conversation usually tells me what to look for in the ad account and the CRM.</p>
             <p>I studied integrated marketing communication at Emerson College. I got my start at Hill Holliday and Connelly Partners, where I worked on media planning and buying. At Connelly, I managed and analyzed media budgets of up to $3M.</p>
-            <p>My first freelance clients included real estate and vacation rental businesses. Later, at Keypoint Intelligence, I presented market research to clients, including work on how sustainability factors into a company’s equipment purchases.</p>
+            <p>As a freelancer, I researched markets for real estate and vacation rental clients. At Keypoint Intelligence, I presented research on how sustainability influences buying decisions for office equipment. In one month, I supported a team that delivered approximately $700,000 in client consulting engagements.</p>
             <p>Now I manage marketing analytics and technology at the Manhattan Institute. I work with Meta Ads, Google Analytics, Piano and Snowflake, and I present the findings to the people deciding what to do next.</p>
             <div className="links small-links">
               <a href={linkedin} className="text-link">LinkedIn <Icon /></a>
