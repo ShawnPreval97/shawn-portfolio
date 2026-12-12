@@ -36,6 +36,46 @@ export default function WorkArt({kind}) {
         {!i && <circle cy="24" r="15" stroke="none" fill={red}/>}
       </g>)}
     </g>}
+    {kind === "media-planning" && <g stroke={navy} strokeWidth="2.6" strokeLinejoin="round">
+      <rect width="520" height="320" fill="#e4e9d9" stroke="none"/>
+      {Array.from({length:11},(_,i)=><path key={i} d={`M0 ${45+i*23}H520`} stroke="#aab89d" strokeDasharray="3 6" strokeWidth="1.3"/>)}
+      <g transform="translate(221 164)">
+        {[119,94,69,44,19].map((radius,i)=><circle key={radius} r={radius} fill={[cream,'#8daa99',cream,'#8daa99',red][i]}/>)}
+        <g transform="rotate(-26)">
+          <path d="M156-3 192-31H244L208-3M156 3 192 31H244L208 3" fill={red}/>
+          <path d="M13-3H247V3H13Z" fill={navy}/>
+          <path d="M0 0 32-13 26 0 32 13Z" fill={cream}/>
+          {[175,190,205].map(x=><path key={x} d={`M${x} -4l33-26M${x} 4l33 26`} fill="none"/>)}
+        </g>
+      </g>
+    </g>}
+    {kind === "market-research" && <g stroke={navy} strokeWidth="2.5" strokeLinejoin="round">
+      <path fill="#f1e8ce" stroke="none" d="M0 0H520V320H0Z"/>
+      <circle cx="260" cy="157" r="136" fill="#e9ce8e" stroke="none"/>
+      <path fill={cream} d="M175 141V35H345V141Z"/>
+      <path fill="#548275" d="M258 111Q197 116 199 58Q249 60 258 111ZM263 93Q264 50 319 49Q313 99 263 93Z"/>
+      <path fill="none" d="M260 133V108L297 68M260 118L217 75" strokeLinecap="round"/>
+      <rect x="118" y="116" width="284" height="117" rx="12" fill="#95b5ae"/>
+      <path fill="#c4d7cf" d="M119 156H401V220Q401 233 389 233H131Q119 233 119 220Z"/>
+      <circle cx="370" cy="136" r="6" fill={red}/>
+      <path d="M140 136H191M148 193H372" strokeWidth="7" strokeLinecap="round"/>
+      <path d="M180 193H340L361 280H159Z" fill={cream}/>
+      <path d="M199 214H319M196 228H322M193 242H325M190 256H265" fill="none"/>
+    </g>}
+    {kind === "reporting" && <g stroke={navy} strokeWidth="2.4" strokeLinejoin="round">
+      <rect fill="#dee5ee" stroke="none" width="520" height="320"/>
+      {[-1,1].map(i=><g key={i} transform={`translate(${260+100*i} 156) rotate(${i*8})`}>
+        <rect x="-80" y="-102" width="160" height="204" fill={cream}/>
+        <path d="M-61-77H23M-61-65H-8" strokeWidth="4"/>
+        <path d="M-60-38H60V75H-60Z M-60-11H60M-60 18H60M-60 47H60M-17-38V75M24-38V75" fill="none" opacity=".6"/>
+        <rect x="-58" y={i===1?20:-9} width="116" height="25" fill={i===1?'#91a9cb':'#e6aa89'} stroke="none"/>
+      </g>)}
+      <g transform="translate(250 147) rotate(-42)">
+        <rect x="-11" y="58" width="22" height="108" rx="9" fill={navy}/>
+        <circle r="76" fill="#9db2ce"/><circle r="65" fill={cream}/>
+        <path transform="rotate(42)" d="M-31 0L-10 21 32-24" fill="none" stroke={red} strokeWidth="10" strokeLinecap="round"/>
+      </g>
+    </g>}
     {kind === "emerson" && <g stroke="#413451" strokeWidth="2.5" strokeLinejoin="round">
       <path d="M-10 280 130 160 149 180 245 83 350 189 400 135 550 270" fill="none"/>
       {[-1,1].map(i=><g key={i} transform={`translate(${260+i*194} 177)`}>

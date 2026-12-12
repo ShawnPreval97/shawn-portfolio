@@ -167,7 +167,7 @@ export default function ShawnPortfolioHomepage() {
             <p className="kicker field">Marketing analytics &amp; consulting</p>
             <h1 id="name">Shawn <em>Preval</em><span>.</span></h1>
             <p className="lead">I help marketing teams decide where to spend their next dollar.</p>
-            <p id="approach">I started out buying ads in Boston. Today, I work with marketing and fundraising teams in New York to understand what brings readers back and why some of them decide to give.</p>
+            <p id="approach">I started in media planning. Today, I work with marketing and fundraising teams to understand what brings readers back and why some of them decide to give.</p>
             <div className="links">
               <a className="primary" href="#projects">View my work</a>
               <a className="social" href={linkedin}><Icon name="linkedin"/>LinkedIn</a>
@@ -188,12 +188,36 @@ export default function ShawnPortfolioHomepage() {
               <p>Some gifts couldn’t be matched to a reader. I kept those gifts separate from the paths I could trace. Otherwise, we’d be guessing which visit or campaign deserved credit.</p>
             </details>
           </Project>
-          <Project kind="crm" topic="Fundraising · CRM" name="Following up with potential donors">
+          <Project kind="media-planning" topic="Paid media · Campaign planning" name="Where should the next ad dollar go?">
+            <p>I managed and analyzed media budgets of up to <strong>$3M</strong>. I worked with creative teams to match ads to different audiences and used campaign results to recommend where clients should spend next.</p>
+            <p>One question I bring to a Google Ads review is how much of the budget goes toward people who already know the company by name.</p>
+            <details>
+              <summary>How I read a search report</summary>
+              <p>I separate searches for the company’s name from searches for the service. A drop in average cost per lead can come from more people searching for the brand, even if reaching a new audience got more expensive.</p>
+            </details>
+          </Project>
+          <Project kind="crm" topic="Fundraising · CRM automation" name="Following up with potential donors">
             <p>The fundraising team wanted a way to follow up with people who had shown interest. We worked through who should hear from us and when.</p>
             <p>I helped design the email sequence, then built and ran it in our CRM. It generated approximately <strong>$7,000 in new fundraising revenue.</strong></p>
             <details>
               <summary>What I built</summary>
               <p>I turned the team’s criteria into audience rules in the CRM. Those rules determined who entered the sequence and when the next message went out.</p>
+            </details>
+          </Project>
+          <Project kind="market-research" topic="Market research · B2B" name="Would buyers pay more for a greener printer?">
+            <p>I studied how mid-sized and large companies choose printers for their offices. I compared regional differences in how much buyers valued sustainability and whether they were willing to pay for it.</p>
+            <p>I presented the research with a purchasing decision in mind. When two machines meet the same needs, would environmental features justify a higher price?</p>
+            <details>
+              <summary>Why I separated those questions</summary>
+              <p>A buyer might care enough about energy use to rule out a machine, yet still choose the least expensive printer that meets the standard. That distinction matters when a client is deciding which features to emphasize.</p>
+            </details>
+          </Project>
+          <Project kind="reporting" topic="Marketing analytics · Reporting" name="Getting teams to agree on what counts">
+            <p>Different teams wanted different answers from the same report. I met with the people using it to find out which decisions depended on each number.</p>
+            <p>I turned their requests into a shared measurement plan, worked with the technical team on implementation and explained the changes to leadership.</p>
+            <details>
+              <summary>An example of a counting problem</summary>
+              <p>Imagine one person visits three times and makes two gifts. If we pair every visit with every gift, the report shows six rows. I’d count visits and gifts separately before matching them by reader, so two gifts stay two gifts.</p>
             </details>
           </Project>
           <Project kind="emerson" topic="Emerson College · Product research" name="Making the campus app useful between classes">
@@ -208,8 +232,8 @@ export default function ShawnPortfolioHomepage() {
           <div className="about-copy">
             <p className="lead">The question I like to ask a client is, “What would you do differently if you knew the answer?”</p>
             <p>When someone asks me which campaign is working, I want to hear what happened after the form came in. Did the team reach the person? Did they book a call? That conversation usually tells me what to look for in the ad account and the CRM.</p>
-            <p>I studied integrated marketing communication at Emerson College. Early on, I managed and analyzed media budgets of up to $3M. I also researched local markets for real estate and vacation rental clients.</p>
-            <p>In market research, I presented findings on how sustainability shapes decisions about buying office equipment. In one month, I supported a team that delivered approximately $700,000 in client consulting engagements.</p>
+            <p>I studied integrated marketing communication at Emerson College. My early work took me from planning ad campaigns to researching local markets for real estate and vacation rental clients.</p>
+            <p>I later presented market research to clients and fielded their questions about the findings. In one month, I supported a team that delivered approximately $700,000 in client consulting engagements.</p>
             <p>These days, I spend a lot of time tracing what happens after someone clicks an ad or reads an article. I use Meta Ads, Google Analytics, Piano and Snowflake to piece together those journeys and help teams choose their next test.</p>
             <div className="links small-links">
               <a href={linkedin} className="text-link">LinkedIn <Icon /></a>
