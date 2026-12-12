@@ -1,4 +1,5 @@
 // Static, public portfolio pages. Only the build imports this entry.
+import Resource from './Resources.jsx'
 import Home from './src/App.jsx'
 import WorkArt from './src/WorkArt.jsx'
 import portrait from './src/shawn-preval.webp'
@@ -10,6 +11,7 @@ const consumer = 'https://keypointintelligence.com/keypoint-blogs/consumer-persp
 const workflow = 'https://whattheythink.com/articles/121193-streamlining-your-workflow-ai-lessons-jetsons/'
 
 const portfolio = {
+  ...Resource.pages,
   experience: {
     title: 'Marketing analytics and client consulting experience',
     label: 'For recruiters and hiring teams',
@@ -30,6 +32,7 @@ const portfolio = {
       <p>I helped design a fundraising email sequence, then built and ran it in the CRM. It generated approximately <strong>$7,000 in new fundraising revenue</strong>. The work started with deciding who should hear from us and when.</p>
       <p>I also manage technology vendors and work with technical teams to define what a report should count. I use SQL in Snowflake to check how the records fit together and explain the gaps to leadership.</p>
       <p><a href="/#crm">See the CRM project</a> · <a href="/marketing-attribution/">Review a tracking example</a></p>
+      <p><a href="/vendor-evaluation/">How I’d evaluate a software vendor</a> · <a href="/executive-brief/">A sample executive briefing</a></p>
       <h2>Education and public work</h2>
       <p>I studied integrated marketing communication at Emerson College, where I helped redesign the <a href="/#emerson">campus app</a>. I’ve also written about <a href="/#writing">AI adoption and workplace technology</a>.</p>
     </>,
@@ -47,15 +50,16 @@ const portfolio = {
       <h2>Copywriters and designers</h2>
       <p>Say you’ve written two versions of a landing page. One promises a faster answer. The other shows a sample of the work. I’d like to know which person you imagined reading each one. Together we could design a test that follows each version all the way to a qualified conversation.</p>
       <p><a href="/creative-testing/">Try a brief for testing copy and design</a></p>
+      <p><a href="/ab-test-calculator/">Compare two conversion rates</a></p>
       <h2>Developers and CRM specialists</h2>
       <p>You know what the form sends. I can trace what the marketing report counts. Let’s walk a single test signup through the site and CRM, then submit it twice to see what breaks.</p>
-      <p><a href="/marketing-attribution/">Compare tracking notes</a></p>
+      <p><a href="/marketing-attribution/">Compare tracking notes</a> · <a href="/tracking-plan/">Draft a tracking plan</a></p>
       <h2>Researchers and writers</h2>
       <p>Send a public chart you think people are misreading. I’m interested in how a survey question becomes a headline, and what gets lost along the way. We could write a short explanation together or design a better follow-up question.</p>
       <p><a href="/ai-adoption-research/">See an example from my AI research</a></p>
       <h2>Media buyers, founders and consultants</h2>
       <p>If an ad account looks healthy but the sales team is disappointed, I’d start by comparing the two teams’ definitions of a good lead. You bring the context behind the campaign. I can help put the spend and the sales conversations on the same page.</p>
-      <p><a href="/paid-media-planning/">Work through a media plan</a></p>
+      <p><a href="/paid-media-planning/">Work through a media plan</a> · <a href="/media-budget-planner/">Try a budget split</a></p>
     </>,
   },
   'creative-testing': {
@@ -188,22 +192,35 @@ export default function PortfolioPage({ slug, css }) {
   const page = portfolio[slug]
   const url = origin + '/' + slug + '/'
   const title = page.title + (slug === 'collaborate' ? '' : ' | Shawn Preval')
+  const article = !page.tool && !page.collection && !['experience','collaborate'].includes(slug)
+  const author = { '@type':'Person','@id':origin+'/#person',name:'Shawn Preval',url:origin+'/' }
+  const crumbs = [['Shawn Preval','/']]
+  if (article || page.tool) crumbs.push(['Tools & guides','/resources/'])
+  crumbs.push([page.collection?'Tools & guides':page.title,'/'+slug+'/'])
   const meta = {
-    '@context': 'https://schema.org', '@type': 'WebPage', url,
-    name: title, description: page.description,
-    author: { '@type': 'Person', '@id': origin + '/#person', name: 'Shawn Preval', url: origin + '/' },
+    '@context':'https://schema.org', '@type':page.collection?'CollectionPage':'WebPage', url,
+    name:title, description:page.description, author,
+    breadcrumb:{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,path],i)=>({
+      '@type':'ListItem',position:i+1,name,item:origin+path
+    }))},
+    ...(article && {mainEntity:{'@type':'Article',headline:page.heading,url,
+      description:page.description,author,mainEntityOfPage:url}}),
+    ...(page.tool && {mainEntity:{'@type':'WebApplication',name:page.title,url,author,
+      applicationCategory:'BusinessApplication',operatingSystem:'Any',isAccessibleForFree:true}})
   }
   return <html lang="en">
     <head>
       <meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
       <title>{title}</title><meta name="description" content={page.description}/>
-      <link rel="canonical" href={url}/><link rel="icon" type="image/png" href="/favicon.png"/>
+      <link rel="canonical" href={url}/><link rel="icon" type="image/svg+xml" href="/mark.svg"/>
       <meta property="og:title" content={title}/><meta property="og:url" content={url}/>
-      <meta property="og:description" content={page.description}/><meta property="og:type" content="website"/>
-      <meta property="og:image" content={origin+portrait}/><meta property="og:image:alt" content="Shawn Preval"/>
+      <meta property="og:description" content={page.description}/><meta property="og:type" content={article?"article":"website"}/>
+      <meta property="og:site_name" content="Shawn Preval"/><meta name="twitter:card" content="summary"/>
+      <meta name="twitter:title" content={title}/><meta name="twitter:description" content={page.description}/>
+      <meta name="twitter:image" content={origin+'/shawn-social.jpg'}/><meta property="og:image" content={origin+'/shawn-social.jpg'}/><meta property="og:image:width" content="1254"/><meta property="og:image:height" content="1254"/><meta property="og:image:alt" content="Shawn Preval"/>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(meta).replace(/</g,'\\u003c')}}/>
       {css.map(href=><link key={href} rel="stylesheet" href={href}/>)}
-      <style>{styles}</style>
+      <style>{styles+Resource.styles}</style>
     </head>
     <body className="portfolio guide">
       <a href="#main" className="skip">Skip to content</a>
@@ -211,16 +228,21 @@ export default function PortfolioPage({ slug, css }) {
         <a className="mark" href="/" aria-label="Shawn Preval, home">SP<span>.</span></a>
         <nav aria-label="Main">
           <a href="/#projects">Work</a>
+          <a href="/resources/" aria-current={page.collection?'page':undefined}>Tools &amp; guides</a>
           <a href="/experience/" aria-current={slug==='experience'?'page':undefined}>Experience</a>
           <a href="/collaborate/" aria-current={slug==='collaborate'?'page':undefined}>Collaborate</a>
         </nav>
       </header>
       <main className="folio-width" id="main">
-        <div className="feature">
-          <div><p className="kicker field">{page.label}</p><h1>{page.heading}</h1><p>{page.intro}</p>{!['experience','collaborate'].includes(slug) && <a className="text-link" href="/#about">By Shawn Preval</a>}</div>
-          {page.art ? <WorkArt kind={page.art}/> : <img src={portrait} className="photo" width="1254" height="1254" alt="Shawn Preval in a charcoal blazer"/>}
+        <nav aria-label="Breadcrumb" className="crumbs">{crumbs.map(([name,path],i)=>
+          i===crumbs.length-1 ? <span key={path} aria-current="page">{name}</span> :
+          <a key={path} href={path}>{name} <span aria-hidden="true"> /</span></a>)}</nav>
+        <div className={page.tool?'mini':'feature'}>
+          <div><p className="kicker field">{page.label}</p><h1>{page.heading}</h1><p>{page.intro}</p>
+            {(article || page.tool || page.collection) && <a className="text-link" href="/#about">By Shawn Preval</a>}</div>
+          {!page.tool && (page.art ? <WorkArt kind={page.art}/> : <img src={portrait} className="photo" width="1254" height="1254" alt="Shawn Preval in a charcoal blazer"/>)}
         </div>
-        <div className="prose">{page.body}</div>
+        {page.body ? <div className="prose">{page.body}{Resource.related(slug)}</div> : <Resource slug={slug}/>}
       </main>
       <footer><div className="folio-width">
         <h2>{slug==='experience'?'Discuss a role':'Compare notes with me'}</h2>

@@ -1,0 +1,46 @@
+.guide .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;font-size:.88rem;color:var(--soft);margin:1.6rem 0 0}
+.crumbs a:hover,.reading a:hover{color:var(--accent);text-decoration:underline}
+.guide .crumbs+.feature{padding-top:clamp(2.1rem,4vw,4rem)}
+.guide .mini{max-width:915px;padding-top:2.1rem;margin-bottom:2rem}
+.guide .mini h1{font-size:clamp(2.55rem,5vw,4.7rem);margin:.85rem 0}
+.guide .mini p:not(.kicker){max-width:67ch;font-size:1.14rem}
+.guide .mini .text-link{margin-top:.75rem}
+.guide .reading{list-style:none;margin-top:1.15rem}
+.guide .reading li{margin:0;border-top:1px solid var(--rule)}
+.guide .reading a{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;font-size:1.07rem;padding:.95rem 0;text-decoration:none;font-weight:550;color:var(--ink)}
+.guide .reading a:hover,.reading a span+span{color:var(--accent)}
+.reading small{display:block;font-size:.95rem;line-height:1.4;font-weight:400;color:var(--soft);margin-top:.35rem}
+.directory{display:grid;grid-template-columns:1fr 1.16fr;gap:8%;padding:3.5rem 0 5rem}
+.guide .directory h2{font-size:clamp(2rem,3.3vw,2.9rem)}
+.directory h3{color:var(--accent);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:2rem 0 .8rem}
+.directory section:first-child .reading{margin-top:2rem}
+.directory section:first-child .reading a{font:500 1.72rem/1.16 Newsreader,Georgia,serif;letter-spacing:-.03em;padding:1.55rem 0}
+.directory section:first-child small{font-family:DM,Arial,sans-serif;letter-spacing:0}
+.bench{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);background:#fffefa;border-radius:4px;overflow:hidden}
+.bench form,.panel{padding:clamp(1.3rem,3.6vw,3rem);min-width:0}
+.bench .control-head,.bench dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+.guide .bench h2{font-size:2rem}
+.bench button{cursor:pointer;font:600 .95rem DM,Arial,sans-serif;color:var(--accent);text-decoration:underline;text-underline-offset:.23rem;min-height:44px}
+.bench button:focus-visible,.bench input:focus-visible{outline:3px solid #b64320;outline-offset:3px}
+.bench label{display:block;font-size:.96rem;font-weight:550;margin:.8rem 0}
+.bench label span{position:relative;display:block;margin-top:.24rem}
+.bench input{width:100%;padding:.52rem 3.5rem .52rem .75rem;border:1px solid #97968e;border-radius:3px;background:var(--paper);font-size:1.12rem;font-weight:450;font-variant-numeric:tabular-nums}
+.bench label b{position:absolute;right:.95rem;top:50%;transform:translateY(-50%);color:#565853;font-size:.87rem;pointer-events:none}
+.bench .copy{padding:.75rem 1.3rem;background:var(--ink);color:white;border-radius:3px;text-decoration:none;margin:.7rem .9rem 0 0}
+.bench .copy:hover{background:var(--accent)}
+.bench button:disabled{opacity:.5;cursor:default}
+.bench [role=status],.local{font-size:.9rem;color:var(--soft)}
+.local{margin:.95rem 0}
+.panel{background:#183947;color:#fffdf6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.panel>span{letter-spacing:.07em;font-size:.8rem;font-weight:600;text-transform:uppercase}
+.panel strong{display:block;font:480 clamp(2.75rem,5vw,4.8rem)/1.1 Newsreader,Georgia,serif;color:#ffe0ae;letter-spacing:-.04em;margin:1.05rem 0}
+.panel dl>div{padding:.72rem 0;border-top:1px solid #ffffff42;font-size:1rem}
+.panel dd{font-weight:650;text-align:right}
+.panel p{font-size:.95rem;color:#e0e9e8;margin-top:1.6rem}
+.bars{margin-top:1.1rem;font-size:.86rem}
+.bars>div{margin:.65rem 0}
+.bars>div>div{background:#ffffff26;height:9px;margin-top:.25rem}
+.bars i{display:block;background:#a5d4ce;height:100%}
+.bars>div:first-child i{background:#f3b76f}
+@media(max-width:760px){.bench,.directory{grid-template-columns:1fr}.directory{gap:2.5rem}.guide .crumbs{font-size:.8rem}.guide .masthead nav{font-size:.85rem;gap:.85rem}.guide .masthead{gap:.6rem}.panel dl>div{font-size:.95rem}.guide .mini p:not(.kicker){font-size:1.02rem}}
+@media(max-width:430px){.guide .masthead nav{width:100%;justify-content:space-between;gap:.45rem}.guide .masthead .mark{font-size:1.85rem}.guide .masthead{padding-block:.65rem}}

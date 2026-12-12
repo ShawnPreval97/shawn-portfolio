@@ -54,10 +54,18 @@ function prerenderHome() {
     },
     generateBundle: {
       order: 'post',
-      async handler() {
+      async handler(_, bundle) {
+        const client = Object.values(bundle).find(file=>file.type==='chunk' && file.name==='portfolioClient')
+        if (!client) throw new Error('Missing site analytics and calculator script')
+        const withClient = html => html.replace('</body>', '<script type="module" src="/'+client.fileName+'"></script></body>')
+        for(const file of Object.values(bundle)) {
+          if(file.type==='asset' && file.fileName.endsWith('.html')) file.source=withClient(file.source)
+        }
+        this.emitFile({type:'asset',fileName:'shawn-social.jpg',source:await readFile(resolve(rootDir,'shawn-social.jpg'))})
+        this.emitFile({type:'asset',fileName:'mark.svg',source:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="9" fill="#faf9f5"/><text x="5" y="47" font-size="43" font-weight="bold" font-family="Georgia,serif" font-style="italic" letter-spacing="-4" fill="#1e211f">SP</text><circle cx="55" cy="44" r="4" fill="#ae381b"/></svg>'})
         if (!pages.size) throw new Error('No portfolio pages rendered')
         for (const [slug, source] of pages) {
-          this.emitFile({ type: 'asset', fileName: slug + '/index.html', source })
+          this.emitFile({ type: 'asset', fileName: slug + '/index.html', source: withClient(source) })
         }
         const base = await readFile(resolve(rootDir, 'public/sitemap.xml'), 'utf8')
         const urls = Array.from(pages.keys(), slug =>
@@ -76,6 +84,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(rootDir, 'index.html'),
+        portfolioClient: resolve(rootDir, 'portfolio-client.js'),
         'medical-tourism-marketing': resolve(
           rootDir,
           'medical-tourism-marketing/index.html',
