@@ -107,7 +107,6 @@ export default function ShawnPortfolioHomepage() {
       type: "Article",
       title:
         "AI’ve Seen the Future: Streamline Your Workflow Like The Jetsons",
-      publisher: "Keypoint Intelligence",
       date: "July 29, 2024",
       credit: "Author: Shawn Preval",
       href: "https://keypointintelligence.com/keypoint-blogs/aive-seen-the-future-streamline-your-workflow-like-the-jetsons",
@@ -115,7 +114,6 @@ export default function ShawnPortfolioHomepage() {
     {
       type: "Co-authored Article",
       title: "Consumer Perspective of Artificial Intelligence",
-      publisher: "Keypoint Intelligence",
       date: "February 25, 2024",
       credit: "Authors: Gabriel Alers and Shawn Preval",
       href: "https://keypointintelligence.com/keypoint-blogs/consumer-perspective-of-artificial-intelligence",
@@ -123,8 +121,7 @@ export default function ShawnPortfolioHomepage() {
     {
       type: "Article",
       title:
-        "Looking at Another Statistic from Keypoint Intelligence’s Ongoing Analysis of the Future of Work",
-      publisher: "Keypoint Intelligence",
+        "How printing habits differ across generations at work",
       date: "January 30, 2023",
       credit: "Author: Shawn Preval",
       href: "https://keypointintelligence.com/keypoint-blogs/looking-at-another-statistic-from-keypoint-intelligence-s-ongoing-analysis-of-the-future-of-work",
@@ -133,7 +130,6 @@ export default function ShawnPortfolioHomepage() {
       type: "Published Industry Article",
       title:
         "Streamlining Your Workflow with AI: Lessons from The Jetsons",
-      publisher: "WhatTheyThink",
       date: "September 19, 2024",
       credit: "Author: Shawn Preval",
       href: "https://whattheythink.com/articles/121193-streamlining-your-workflow-ai-lessons-jetsons/",
@@ -141,7 +137,6 @@ export default function ShawnPortfolioHomepage() {
     {
       type: "Podcast Guest",
       title: "AI Everywhere — Therapy and the Resource on the Other End",
-      publisher: "The Key Point Podcast / Keypoint Intelligence",
       date: "June 25, 2025",
       credit: "Participants: Alexia Morgan, Lindsey Naples, and Shawn Preval",
       href: "https://podcasts.apple.com/us/podcast/ai-everywhere-therapy-and-the-resource-on-the-other-end/id1450312663?i=1000714508355",
@@ -172,7 +167,7 @@ export default function ShawnPortfolioHomepage() {
             <p className="kicker field">Marketing analytics &amp; consulting</p>
             <h1 id="name">Shawn <em>Preval</em><span>.</span></h1>
             <p className="lead">I help marketing teams decide where to spend their next dollar.</p>
-            <p id="approach">I started out buying ads in Boston. Today, I work with the marketing and fundraising teams at the Manhattan Institute in New York, studying what brings readers back and what leads them to give.</p>
+            <p id="approach">I started out buying ads in Boston. Today, I work with marketing and fundraising teams in New York to understand what brings readers back and why some of them decide to give.</p>
             <div className="links">
               <a className="primary" href="#projects">View my work</a>
               <a className="social" href={linkedin}><Icon name="linkedin"/>LinkedIn</a>
@@ -213,9 +208,9 @@ export default function ShawnPortfolioHomepage() {
           <div className="about-copy">
             <p className="lead">The question I like to ask a client is, “What would you do differently if you knew the answer?”</p>
             <p>When someone asks me which campaign is working, I want to hear what happened after the form came in. Did the team reach the person? Did they book a call? That conversation usually tells me what to look for in the ad account and the CRM.</p>
-            <p>I studied integrated marketing communication at Emerson College. I got my start at Hill Holliday and Connelly Partners, where I worked on media planning and buying. At Connelly, I managed and analyzed media budgets of up to $3M.</p>
-            <p>As a freelancer, I researched markets for real estate and vacation rental clients. At Keypoint Intelligence, I presented research on how sustainability influences buying decisions for office equipment. In one month, I supported a team that delivered approximately $700,000 in client consulting engagements.</p>
-            <p>Now I manage marketing analytics and technology at the Manhattan Institute. I work with Meta Ads, Google Analytics, Piano and Snowflake, and I present the findings to the people deciding what to do next.</p>
+            <p>I studied integrated marketing communication at Emerson College. Early on, I managed and analyzed media budgets of up to $3M. I also researched local markets for real estate and vacation rental clients.</p>
+            <p>In market research, I presented findings on how sustainability shapes decisions about buying office equipment. In one month, I supported a team that delivered approximately $700,000 in client consulting engagements.</p>
+            <p>These days, I spend a lot of time tracing what happens after someone clicks an ad or reads an article. I use Meta Ads, Google Analytics, Piano and Snowflake to piece together those journeys and help teams choose their next test.</p>
             <div className="links small-links">
               <a href={linkedin} className="text-link">LinkedIn <Icon /></a>
               <a href={github} className="text-link">GitHub <Icon /></a>
@@ -232,7 +227,7 @@ export default function ShawnPortfolioHomepage() {
                 <a href={pub.href}>
                   <span className="stamp">{pub.date}</span>
                   <span><span className="press-title">{pub.title}</span>
-                    <span className="byline">{pub.publisher} · {pub.type === "Podcast Guest" ? "Podcast guest" : pub.type === "Co-authored Article" ? "With Gabriel Alers" : "Article"}</span>
+                    <span className="byline">{pub.type === "Podcast Guest" ? "Podcast with Alexia Morgan and Lindsey Naples" : pub.type === "Co-authored Article" ? "Article with Gabriel Alers" : "Article"}</span>
                   </span>
                   <Icon />
                 </a>
