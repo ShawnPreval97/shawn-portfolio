@@ -162,6 +162,7 @@ export default function ShawnPortfolioHomepage() {
           <a href="#projects">Work</a>
           <a href="#about">About</a>
           <a href="#writing">Writing</a>
+          <a href="/resources/">Tools</a>
           {blogPosts.length > 0 && <a href="#blog" className="blog-nav">Blog</a>}
           <a href="#contact" className="contact-link"><Icon name="mail"/>Contact</a>
         </nav>
@@ -222,6 +223,7 @@ export default function ShawnPortfolioHomepage() {
               <p>I separate searches for the company’s name from searches for the service. A drop in average cost per lead can come from more people searching for the brand, even if reaching a new audience got more expensive.</p>
             </details>
             <a className="text-link" href="/paid-media-planning/">Work through a $1,000 budget decision <Icon /></a>
+            <a className="text-link" href="/media-budget-planner/">Try the media budget planner <Icon /></a>
           </Project>
           <Project kind="crm" topic="Fundraising · CRM automation" name="Following up with potential donors">
             <p>The fundraising team wanted a way to follow up with people who had shown interest. We worked through who should hear from us and when.</p>
@@ -230,6 +232,7 @@ export default function ShawnPortfolioHomepage() {
               <summary>What I built</summary>
               <p>I turned the team’s criteria into audience rules in the CRM. Those rules determined who entered the sequence and when the next message went out.</p>
             </details>
+            <a className="text-link" href="/crm-nurture/">When should a follow-up email stop? <Icon /></a>
           </Project>
           <Project kind="market-research" topic="Market research · B2B" name="Would buyers pay more for a greener printer?">
             <p>I studied how mid-sized and large companies choose printers for their offices. I compared regional differences in how much buyers valued sustainability and whether they were willing to pay for it.</p>
@@ -238,6 +241,7 @@ export default function ShawnPortfolioHomepage() {
               <summary>Why I separated those questions</summary>
               <p>A buyer might care enough about energy use to rule out a machine, yet still choose the least expensive printer that meets the standard. That distinction matters when a client is deciding which features to emphasize.</p>
             </details>
+            <a className="text-link" href="/pricing-research/">How I’d ask about willingness to pay <Icon /></a>
           </Project>
           <Project kind="reporting" topic="Marketing analytics · Reporting" name="Getting teams to agree on what counts">
             <p>Different teams wanted different answers from the same report. I met with the people using it to find out which decisions depended on each number.</p>
@@ -297,7 +301,7 @@ export default function ShawnPortfolioHomepage() {
           <a className="address" href={"mailto:" + contact}>{contact}<Icon /></a>
           <div className="endline">
             <span>© {new Date().getFullYear()} Shawn Preval</span>
-            <a href="/experience/">Experience</a><a href="/collaborate/">Collaborate</a><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a><a href="#top">Back to top</a>
+            <a href="/resources/">Tools &amp; guides</a><a href="/experience/">Experience</a><a href="/collaborate/">Collaborate</a><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a><a href="#top">Back to top</a>
           </div>
         </div>
       </footer>

@@ -110,3 +110,7 @@
   .pathways a+a{border-top:1px solid var(--rule)}
   .pathways .kicker{font-size:.69rem}
 }
+@media (max-width:365px){
+  .portfolio:not(.guide) .masthead{height:auto;flex-wrap:wrap;padding-block:.7rem;gap:.35rem}
+  .portfolio:not(.guide) .masthead nav{width:100%;justify-content:space-between;gap:.3rem}
+}
