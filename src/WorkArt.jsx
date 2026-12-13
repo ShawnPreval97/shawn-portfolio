@@ -47,6 +47,17 @@ function ResearchChart({ workflow }) {
 }
 
 export default function WorkArt({kind}) {
+  if (kind === "ai-everywhere") {
+    const heights = [12,26,48,34,18,46,83,59,102,74,33,48,20,12,26,54,38,64,94,52,28,44,22,14,37,75,112,86,54,32,46,18,28,52,67,34,21,12];
+    return <svg className="work-art" viewBox="0 0 520 320" aria-hidden="true" fontFamily="DM,sans-serif" fill="#183947">
+      <rect width="520" height="320" fill="#f5e6d6"/>
+      <text x="28" y="47" fontSize="18" letterSpacing="2">THE KEY POINT PODCAST</text>
+      <circle cx="60" cy="161" r="33" fill="#b43c20"/>
+      <path d="M52 146L75 161L52 176Z" fill="white"/>
+      {heights.map((h,i) => <rect key={i} x={111+i*10} y={161-h/2} width="5" height={h} rx="2.5"/>)}
+      <text x="28" y="281" fontSize="41" fontFamily="Newsreader,Georgia,serif">AI Everywhere</text>
+    </svg>;
+  }
   if (kind === "ai-workflows" || kind === "consumer-ai") {
     return <ResearchChart workflow={kind === "ai-workflows"} />;
   }

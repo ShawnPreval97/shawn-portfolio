@@ -31,6 +31,14 @@ function Icon({ name }) {
   </svg>;
 }
 
+const podcast = {
+  type: "Podcast Guest",
+  title: "AI Everywhere — Therapy and the Resource on the Other End",
+  date: "June 25, 2025",
+  credit: "Participants: Alexia Morgan, Lindsey Naples, and Shawn Preval",
+  href: "https://podcasts.apple.com/us/podcast/ai-everywhere-therapy-and-the-resource-on-the-other-end/id1450312663?i=1000714508355",
+};
+
 function Project({ kind, topic, name, children }) {
   return <article className="project" id={kind}>
     <WorkArt kind={kind} />
@@ -140,13 +148,7 @@ export default function ShawnPortfolioHomepage() {
       credit: "Author: Shawn Preval",
       href: aiArticles.industry,
     },
-    {
-      type: "Podcast Guest",
-      title: "AI Everywhere — Therapy and the Resource on the Other End",
-      date: "June 25, 2025",
-      credit: "Participants: Alexia Morgan, Lindsey Naples, and Shawn Preval",
-      href: "https://podcasts.apple.com/us/podcast/ai-everywhere-therapy-and-the-resource-on-the-other-end/id1450312663?i=1000714508355",
-    },
+    podcast,
   ].slice().sort((a, b) => {
     const aTime = Date.parse(a.date);
     const bTime = Date.parse(b.date);
@@ -205,6 +207,11 @@ export default function ShawnPortfolioHomepage() {
             <p>That distinction matters when you’re deciding how to introduce a product. A student preparing for an exam and a manager drafting a report might use the same tool for very different reasons.</p>
             <a className="text-link" href={aiArticles.consumer}>Read Consumer Perspective of Artificial Intelligence <Icon /></a>
             <a className="text-link" href="/ai-adoption-research/">Three follow-up questions for an AI survey <Icon /></a>
+          </Project>
+          <Project kind="ai-everywhere" topic="Keypoint Intelligence · Podcast guest" name="Can AI help when therapy is out of reach?">
+            <p>I joined Alexia Morgan and Lindsey Naples on <em>The Key Point Podcast</em> to talk about why people hesitate to seek therapy and what role AI might play when someone needs support and can’t reach a therapist.</p>
+            <p><em>{podcast.title}</em></p>
+            <a className="text-link" href={podcast.href}>Listen on Apple Podcasts <Icon /></a>
           </Project>
           <Project kind="readers" topic="Audience analytics" name="What brings a reader back?">
             <p>We wanted to understand how someone goes from reading an article to making a donation. I traced first visits, newsletter signups, return visits and gifts across two websites.</p>
