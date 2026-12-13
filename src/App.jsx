@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import BlogSection from "./components/BlogSection.jsx";
 import BlogPost from "./components/BlogPost.jsx";
 import {
@@ -82,6 +82,11 @@ export default function ShawnPortfolioHomepage() {
   useEffect(() => {
     const post = activeBlogSlug ? getPostBySlug(activeBlogSlug) : null;
     document.title = post ? `${post.title} | Shawn Preval` : SITE_TITLE;
+  }, [activeBlogSlug]);
+
+  // Hash navigation replaces the homepage without resetting its scroll position.
+  useLayoutEffect(() => {
+    if (activeBlogSlug) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [activeBlogSlug]);
 
   // A direct section link can arrive before React mounts the target.
