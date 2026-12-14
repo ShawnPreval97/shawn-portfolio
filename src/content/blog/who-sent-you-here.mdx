@@ -1,0 +1,67 @@
+export const meta = {
+  "title": "Who Sent You Here? AI, Advertising and Google Analytics",
+  "date": "2026-12-14",
+  "slug": "who-sent-you-here",
+  "excerpt": "Google Analytics can tell me when someone clicks a link in an AI answer. What about the people who got what they needed and never clicked?",
+  "tags": [
+    "Advertising",
+    "Google Analytics"
+  ],
+  "published": true
+};
+
+**By Shawn Preval** · *Research and drafting assisted by ChatGPT.*
+
+One of the more interesting things I’ve noticed at work lately has been watching AI make its way up a list.
+
+The list, in this particular case, was in Google Analytics 4 (GA4). I was looking at where people were coming from when they visited our website. Over time, I noticed AI assistants moving up past some of the other websites sending us traffic.
+
+Now, I use AI. I’ve asked it to help me identify a particular style of pants, explain how chords relate to one another and figure out what I could make for dinner with what I had in my kitchen. So why was I at all surprised to find somebody on the other end of one of these conversations?
+
+I think it had more to do with the company AI was keeping on that list.
+
+If I write an article and link to something you’ve written, you can come back to my article and, provided I haven’t taken it down, read what I had to say about you. You may even have a few choice words for me depending on how I interpreted your work.
+
+If somebody gets to your website by way of a conversation with an AI assistant, what would you give to know what they asked?
+
+How far up the list did it move?
+
+Before I get too far ahead of myself, I should probably address something about the list. You can move up one without going anywhere.
+
+Let’s say a website sent me 150 visits in September and 75 in October. An AI assistant sent me 100 in September and 100 in October. By October, the AI assistant has passed the website. How many additional visits did I receive from the assistant?
+
+None. As a matter of fact, between the two of them, I’m down 75 visits.
+
+Those figures are hypothetical. What I observed at work was a change in the order. If I wanted to know how much AI traffic had grown, I’d want to see the actual number of visits for each source over comparable periods, along with its share of all visits. Even that share could go up in the example above if everything else stayed the same.
+
+There’s another wrinkle. What exactly did I ask Google to count?
+
+In GA4’s [Traffic acquisition report](https://support.google.com/analytics/answer/14731736?hl=en), I’d start with “Session source / medium.” The source tells me where Analytics attributed the visit. The medium tells me how it classified the traffic. I’m using sessions here because I’m interested in visits. If you came back three times, I’d hate to introduce you to my colleagues as three different people.
+
+On [May 13, 2026](https://support.google.com/analytics/answer/9164320?hl=en), Google announced a dedicated AI Assistant channel. When GA4 recognizes a referring AI assistant, it can assign the medium “ai-assistant.” If I pulled up the report today and limited my search to rows marked “referral,” I could exclude the very visits I went in there to find.
+
+And if you click an unpaid link in Google’s AI Overviews or AI Mode, Google includes that traffic in [Organic Search](https://support.google.com/analytics/answer/9756891).
+
+So if I wanted to revisit the period when I first noticed the change, I’d look for the same set of source names on both sides of any reporting change and see which labels appeared next to them. I’d also be careful about calling the result “everyone who used AI to find us.” The Google example alone gives me reason to pause.
+
+What would I be paying for?
+
+Suppose I’m planning a trip to Portugal and I ask an AI assistant to help me decide whether to stay in Lisbon or Porto. Somewhere in the answer there’s a link to a hotel in Porto. I click it.
+
+Now suppose my question was, “What time is checkout at the hotel I booked in Porto?”
+
+Same hotel. Same website. Potentially the very same page. I’d be considerably more interested in paying to advertise a room to one of those gentlemen than the other.
+
+I’d be curious to see what happened if the second gentleman was offered a late checkout.
+
+That’s what interests me about advertising in a conversation. How much does the value of reaching me change in the time it takes me to make a reservation? And could I tell which side of the reservation I was on from anything in that report?
+
+A visit attributed to an AI assistant, by itself, wouldn’t even tell me that an advertisement was involved. [OpenAI, for example, describes its ads as separate from the answer](https://openai.com/ads/). If I were paying for an ad, I’d want to distinguish the people who clicked it from those who followed a link in the answer. One way to start would be to give the ad its own [campaign tag](https://support.google.com/analytics/answer/11242870?hl=en) and verify in GA4 that the visit was attributed to that campaign.
+
+I’d then want to know how many of those visits resulted in a new reservation. And I’d still have a fairly expensive question left to answer. Had the hotel already come up in the conversation, would I have booked the room anyway?
+
+Which brings me back to the people who showed up in my report at work. I could look at the first page they visited and see what they did afterward. I could spend quite a bit of time trying to work backward from there.
+
+But I think the person I’d most like to hear from is the one who asked a question, got a perfectly satisfactory answer from something we’d written and went on about their day without ever visiting our website.
+
+Where would I put that person on my list?
